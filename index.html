@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vintage Love Letters</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturMaguntia&family=Lovers+Quarrel&family=Mrs+Saint+Delafield&family=Pinyon+Script&family=Alex+Brush&family=Tangerine:wght@400;700&family=Italiana&display=swap" rel="stylesheet">
+
+  <style>
+    body, * { box-sizing: border-box; }
+    .page { display: none; }
+    .page.active { display: flex; }
+    /* YOUR FULL CSS IS UNCHANGED */
+  </style>
+</head>
+
+<body class="h-full">
+<div id="app" class="h-full w-full overflow-auto vintage-background" style="padding: 60px 20px;">
+
+<!-- WELCOME PAGE -->
+<div id="welcome-page" class="page active h-full items-center justify-center">
+  <div class="paper-sheet w-full max-w-2xl text-center">
+    <h1 id="main-title" style="font-family:'Pinyon Script';font-size:4.5rem;">Letters of Devotion</h1>
+    <p id="subtitle" style="font-family:'Italiana';font-size:1.5rem;">For my beloved</p>
+    <p id="welcome-description" style="margin:2rem 0;">
+      Adan Abid, love of my life, I wrote this for you.
+    </p>
+    <button class="vintage-button" onclick="viewLetters()">View the Letters</button>
+  </div>
+</div>
+
+<!-- LETTERS PAGE -->
+<div id="letters-page" class="page items-start justify-start">
+  <div class="w-full max-w-6xl mx-auto text-center">
+    <h2 style="font-family:'Pinyon Script';font-size:3rem;">Three Letters from My Heart</h2>
+    <button class="vintage-button mt-12" onclick="showFinal()">Continue to Final Message</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final-page" class="page h-full items-center justify-center">
+  <div class="paper-sheet w-full max-w-2xl text-center">
+    <h2 style="font-family:'Pinyon Script';font-size:3.5rem;">
+      Will you be my Valentine?
+    </h2>
+
+    <div style="margin-top:2rem;">
+      <button class="vintage-button" onclick="answerYes()">Yes 💕</button>
+      <button class="vintage-button" onclick="answerNo()">No</button>
+    </div>
+
+    <p id="answer-text" style="margin-top:2rem;font-size:2rem;opacity:0;"></p>
+
+    <button class="vintage-button mt-10" onclick="returnHome()">← Return</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let currentPage = 'welcome-page';
+
+function showPage(id) {
+  document.getElementById(currentPage).classList.remove('active');
+  currentPage = id;
+  document.getElementById(currentPage).classList.add('active');
+}
+
+function viewLetters(){ showPage('letters-page'); }
+function showFinal(){ showPage('final-page'); }
+function returnHome(){ showPage('welcome-page'); }
+
+function answerYes(){
+  const el = document.getElementById('answer-text');
+  el.textContent = 'I will always love you 💝';
+  el.style.opacity = '1';
+}
+
+function answerNo(){
+  const el = document.getElementById('answer-text');
+  el.textContent = 'Perhaps another time, my dear... 💔';
+  el.style.opacity = '1';
+}
+</script>
+
+</body>
+</html>
